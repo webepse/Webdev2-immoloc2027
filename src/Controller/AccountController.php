@@ -10,6 +10,8 @@ use App\Form\RegistrationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -54,16 +56,33 @@ final class AccountController extends AbstractController
      * @param Request $request
      * @param EntityManagerInterface $manager
      * @param UserPasswordHasherInterface $hasher
-     * @return Response
+     * @return Response|string
      */
     #[Route("/register", name: "account_register")]
-    public function register(Request $request,EntityManagerInterface $manager,UserPasswordHasherInterface $hasher): Response
+    public function register(Request $request,EntityManagerInterface $manager,UserPasswordHasherInterface $hasher): Response|string
     {
         $user = new User();
         $form = $this->createForm(RegistrationType::class, $user);
         $form->handleRequest($request);
 
         if($form->isSubmitted() && $form->isValid()){
+            // gestion image
+            $file = $form['picture']->getData();
+            if(!empty($file)){
+                $originalFilename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = transliterator_transliterate('Any-Latin; Latin-ASCII; [^A-Za-z0-9_] remove; Lower()',$originalFilename);
+                $newFilename = $safeFilename."-".uniqid().".".$file->guessExtension();
+
+                try{
+                    // getParameter => config/services.yaml -> parameter
+                    $file->move($this->getParameter("uploads_directory"),$newFilename);
+                }catch(FileException $e){
+                    return $e->getMessage();
+                }
+                $user->setPicture($newFilename);
+            }
+
+
             // exemple de code : Kx9#mQ2$vL8!pZ5@
             $hash = $hasher->hashPassword($user, $user->getPlainPassword());
             $user->setPassword($hash);
@@ -87,11 +106,26 @@ final class AccountController extends AbstractController
     #[Route("/account/profile", name:"account_profile")]
     public function profile(Request $request, EntityManagerInterface $manager): Response
     {
+        /**
+         * @var User $user
+         */
         $user = $this->getUser(); // récup l'utilisateur connecté
+        
+        $fileName = $user->getPicture();
+        if(!empty($fileName)){
+            $user->setPicture(new File($this->getParameter("uploads_directory").'/'.$user->getPicture())
+            );
+        }
+        
         $form = $this->createForm(AccountType::class,$user);
         $form->handleRequest($request);
-
+        //gestion de l'image (sans validation group)
+       
+      
         if($form->isSubmitted() && $form->isValid()){
+
+            $user->setPicture($fileName);
+
             $manager->persist($user);
             $manager->flush();
             $this->addFlash(
