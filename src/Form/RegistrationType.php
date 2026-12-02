@@ -21,7 +21,7 @@ class RegistrationType extends ApplicationType
             ->add('lastName', TextType::class, $this->getConfiguration("Nom", "Votre nom de famille..."))
             ->add('email', EmailType::class, $this->getConfiguration("Email", "Votre adresse e-mail..."))
             ->add('picture', FileType::class, [
-                "label" => "Avatar (jpg,png,gif)",
+                "label" => "Avatar (jpg,png,gif,svg,webp)",
                 "required" => false
             ])
             ->add('plainPassword', PasswordType::class, $this->getConfiguration("Mot de passe", "Votre mot de passe"))
