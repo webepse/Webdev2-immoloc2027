@@ -9,8 +9,8 @@ class UserImgModify
 {
 
     #[Assert\NotBlank(message: "Veuillez ajouter une image")]
-    #[Assert\Image(mimeTypes:["image/png","image/jpeg","image/jpg","image/gif","image/xml+svg","image/webp"], mimeTypesMessage:"Vous devez upload un fichier jpg, jpeg, png, gif ou svg")]
-    #[Assert\File(maxSize:"1024k", maxSizeMessage: "La taille du fichier est trop grande")]
+    #[Assert\Image(mimeTypes: ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/svg+xml", "image/webp"], mimeTypesMessage: "Vous devez upload un fichier jpg, jpeg, png, gif ou svg")]
+    #[Assert\File(maxSize: "1024k", maxSizeMessage: "La taille du fichier est trop grande")]
     private ?string $newPicture = null;
 
 
