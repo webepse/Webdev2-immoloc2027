@@ -33,15 +33,80 @@
 
             {# Menu utilisateur & Actions #}
             <div class="d-flex align-items-center gap-3">
-                    {# Non authentifié #}
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ path('account_login') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-medium">
-                            Connexion
-                        </a>
-                        <a href="{{ path('account_register') }}" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-medium shadow-sm">
-                            Inscription
-                        </a>
-                    </div>
+                    {% if app.user %}
+                          {# Raccourci création d'annonce #}
+                            <a href="{{ path('ads_create') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-medium d-none d-sm-inline-flex align-items-center gap-1">
+                                Déposer une annonce
+                            </a>
+
+                            <div class="dropdown">
+                                <button class="btn btn-light rounded-pill border d-flex align-items-center gap-2 px-3 py-1 shadow-sm dropdown-toggle text-dark" 
+                                type="button" 
+                                id="userMenuDropdown" 
+                                data-bs-toggle="dropdown" 
+                                aria-expanded="false">
+                                    {% if app.user.picture %}
+                                        <img src="/uploads/{{ app.user.picture }}" 
+                                            alt="Avatar" 
+                                            class="rounded-circle object-fit-cover" 
+                                            width="32" 
+                                            height="32">
+                                    {% else %}
+                                        <span class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.85rem;">
+                                            {{ app.user.firstName ? app.user.firstName|first|upper : 'U' }}
+                                        </span>
+                                    {% endif %}
+                                    <span class="fw-semibold small d-none d-md-inline">{{ app.user.fullName }}</span>
+                                </button>
+                                {# Menu déroulant modernisé #}
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 p-2 mt-2" aria-labelledby="userMenuDropdown" style="min-width: 220px;">
+                                    <li class="px-3 py-2 border-bottom mb-2">
+                                        <p class="mb-0 small fw-bold text-dark">{{ app.user.fullName }}</p>
+                                        <span class="text-muted small text-truncate d-block">{{ app.user.email }}</span>
+                                    </li>
+                                    
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{{ path('ads_create') }}">
+                                            Publier une annonce
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{{ path('account_index') }}">
+                                            Mon profil
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{#{{ path('account_booking') }}#}">
+                                            Mes réservations
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{{ path('account_profile') }}">
+                                            Paramètres du compte
+                                        </a>
+                                    </li>
+                                    
+                                    <li><hr class="dropdown-divider my-2"></li>
+                                    
+                                    <li>
+                                        <a class="dropdown-item rounded-3 py-2 small text-danger fw-medium" href="{{ path('account_logout') }}">
+                                            Déconnexion
+                                        </a>
+                                    </li>
+                                </ul>
+
+                            </div>
+                    {% else %}
+                        {# Non authentifié #}
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="{{ path('account_login') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-medium">
+                                Connexion
+                            </a>
+                            <a href="{{ path('account_register') }}" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-medium shadow-sm">
+                                Inscription
+                            </a>
+                        </div>
+                    {% endif %}
             </div>
 
         </div>

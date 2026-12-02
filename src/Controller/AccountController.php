@@ -147,6 +147,8 @@ final class AccountController extends AbstractController
                 "success",
                 "Les données ont été enregistrées avec succès"
             );
+
+            return $this->redirectToRoute("account_index");
         }
 
 
@@ -191,7 +193,7 @@ final class AccountController extends AbstractController
                     "success",
                     "Votre mot de passe a bien été modifié"
                 );
-                return $this->redirectToRoute("homepage");
+                return $this->redirectToRoute("account_index");
             }
         }
 
@@ -248,7 +250,7 @@ final class AccountController extends AbstractController
                 "success",
                 "Votre avatar a bien été modifié"
             );
-            return $this->redirectToRoute('homepage');
+            return $this->redirectToRoute('account_index');
         }
 
         return $this->render("account/imgModify.html.twig",[
@@ -281,7 +283,7 @@ final class AccountController extends AbstractController
             );
         }
 
-        return $this->redirectToRoute("homepage");
+        return $this->redirectToRoute("account_index");
     }
 
 }

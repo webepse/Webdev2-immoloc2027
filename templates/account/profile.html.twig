@@ -9,7 +9,7 @@
             
             {# Bouton de retour rapide #}
             <div class="mb-4">
-                <a href="{#{{ path('account_index') }}#}" class="text-secondary text-decoration-none small fw-medium">
+                <a href="{{ path('account_index') }}" class="text-secondary text-decoration-none small fw-medium">
                     ← Retour à mon profil
                 </a>
             </div>
@@ -44,7 +44,7 @@
 
                     {# Actions #}
                     <div class="d-flex flex-column flex-sm-row justify-content-end align-items-center gap-2 pt-3 border-top">
-                        <a href="{#{{ path('account_index') }}#}" class="btn btn-outline-secondary rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
+                        <a href="{{ path('account_index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
                             Annuler
                         </a>
                         <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm w-100 w-sm-auto order-1 order-sm-2">

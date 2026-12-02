@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de {{ user.fullName }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    {# Carte d'identité et présentation de l'utilisateur #}
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5">
+        <div class="row align-items-center g-4">
+            
+            {# Colonne Avatar & Badge #}
+            <div class="col-12 col-md-auto text-center">
+                <div class="position-relative d-inline-block">
+                    {% if user.picture %}
+                        <img src="/uploads/{{ user.picture }}" 
+                             alt="Avatar de {{ user.fullName }}" 
+                             class="rounded-circle object-fit-cover shadow-sm border border-3 border-white" 
+                             width="130" 
+                             height="130">
+                    {% else %}
+                        <img src="https://i.pinimg.com/564x/9a/00/5b/9a005b834414f121dcd940f5216a6546.jpg" 
+                             alt="Avatar de {{ user.fullName }}" 
+                             class="rounded-circle object-fit-cover shadow-sm border border-3 border-white" 
+                             width="130" 
+                             height="130">
+                    {% endif %}
+                </div>
+                <div class="mt-3">
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-2 small fw-semibold">
+                        {{ user.ads|length }} {{ user.ads|length > 1 ? 'annonces' : 'annonce' }}
+                    </span>
+                </div>
+            </div>
+
+            {# Colonne Informations & Actions d'administration de compte #}
+            <div class="col-12 col-md">
+                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+                    <h1 class="h2 fw-bold text-dark mb-0">{{ user.fullName }}</h1>
+                    {% if user is same as (app.user) %}
+                        <span class="badge bg-primary rounded-pill px-2 py-1 small">Votre profil</span>
+                    {% endif %}
+                </div>
+
+                {# Description #}
+                <div class="text-dark small lh-base my-3">
+                    {% if user.description %}
+                        {{ user.description | raw | nl2br }}
+                    {% else %}
+                        <p class="fst-italic text-dark mb-0">Cet utilisateur n'a pas encore rédigé de biographie.</p>
+                    {% endif %}
+                </div>
+
+                {# Actions de l'utilisateur connecté sur son propre profil #}
+                {% if user is same as (app.user) %}
+                    <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                        <a href="{{ path('account_profile') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">
+                            Modifier mes informations
+                        </a>
+                        <a href="{{ path('account_password') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">
+                            Changer mon mot de passe
+                        </a>
+                        <a href="{{ path('account_modifimg') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">
+                            Modifier mon avatar
+                        </a>
+                        {% if user.picture %}
+                            <a href="{{ path('account_delimg') }}" 
+                               class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 fw-semibold"
+                               onclick="return confirm('Confirmez-vous la suppression de votre avatar ?')">
+                                Supprimer mon avatar
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    {# Section des annonces publiées #}
+    <div class="d-flex justify-content-between align-items-end mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="h4 fw-bold text-dark mb-1">Les annonces de {{ user.fullName }}</h2>
+            <p class="text-dark small mb-0">Retrouvez l'ensemble des hébergements proposés par cet hôte.</p>
+        </div>
+        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill small fw-semibold">
+            {{ user.ads|length }} au total
+        </span>
+    </div>
+
+    {% if user.ads|length > 0 %}
+        <div class="row g-4">
+            {% for ad in user.ads %}
+                {% include 'ad/_ad.html.twig' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-light">
+            <h3 class="h5 fw-bold text-dark mb-2">Aucune annonce publiée</h3>
+            <p class="text-dark small mb-0">
+                <strong>{{ user.fullName }}</strong> n'a pas encore mis de logement en location sur la plateforme.
+            </p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
