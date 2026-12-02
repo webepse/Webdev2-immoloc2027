@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(fields:['email'], message:"Un autre utilisateur possède déjà cette e-mail, merci de la modifier")]
+#[UniqueEntity(fields: ['email'], message: "Un autre utilisateur possède déjà cette e-mail, merci de la modifier")]
 #[ORM\HasLifecycleCallbacks]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -58,7 +58,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     )]
     private ?string $plainPassword = null;
 
-    #[Assert\EqualTo(propertyPath:"plainPassword", message: "Vous n'avez pas correctement confirmé votre mot de passe")]
+    #[Assert\EqualTo(propertyPath: "plainPassword", message: "Vous n'avez pas correctement confirmé votre mot de passe")]
     public ?string $passwordConfirm = null;
 
     #[ORM\Column(length: 255)]
@@ -66,20 +66,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $firstName = null;
 
     #[ORM\Column(length: 255)]
-     #[Assert\NotBlank(message: "Vous devez renseigner votre nom de famille")]
+    #[Assert\NotBlank(message: "Vous devez renseigner votre nom de famille")]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Image(mimeTypes:["image/png","image/jpeg","image/jpg","image/gif","image/xml+svg","image/webp"], mimeTypesMessage:"Vous devez upload un fichier jpg, jpeg, png, gif ou svg")]
-    #[Assert\File(maxSize:"1024k", maxSizeMessage: "La taille du fichier est trop grande")]
+    #[Assert\Image(mimeTypes: ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/svg+xml", "image/webp"], mimeTypesMessage: "Vous devez upload un fichier jpg, jpeg, png, gif ou svg")]
+    #[Assert\File(maxSize: "1024k", maxSizeMessage: "La taille du fichier est trop grande")]
     private ?string $picture = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Length(min:10, max:255, minMessage:"Votre introduction doit faire plus de 10 caractères", maxMessage:"Votre introduction ne doit pas faire plus de 255 caractères")]
+    #[Assert\Length(min: 10, max: 255, minMessage: "Votre introduction doit faire plus de 10 caractères", maxMessage: "Votre introduction ne doit pas faire plus de 255 caractères")]
     private ?string $introduction = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\Length(min:100, minMessage:"Votre description doit faire au moins 100 caractères")]
+    #[Assert\Length(min: 100, minMessage: "Votre description doit faire au moins 100 caractères")]
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
@@ -103,10 +103,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\PrePersist]
     #[ORM\PreUpdate]
-    public function initializeSlug(){
-        if(empty($this->slug)){
+    public function initializeSlug()
+    {
+        if (empty($this->slug)) {
             $slugify = new Slugify();
-            $this->slug = $slugify->slugify($this->firstName." ".$this->lastName." ".uniqid());
+            $this->slug = $slugify->slugify($this->firstName . " " . $this->lastName . " " . uniqid());
         }
     }
 
@@ -117,7 +118,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getFullName(): string
     {
-        return $this->firstName." ".$this->lastName;
+        return $this->firstName . " " . $this->lastName;
     }
 
     public function getPlainPassword(): ?string
@@ -202,7 +203,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $data = (array) $this;
         $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
-        
+
         return $data;
     }
 
