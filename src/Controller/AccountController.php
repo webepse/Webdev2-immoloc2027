@@ -19,6 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class AccountController extends AbstractController
@@ -119,6 +120,7 @@ final class AccountController extends AbstractController
      * @return Response
      */
     #[Route("/account/profile", name:"account_profile")]
+    #[IsGranted("ROLE_USER")]
     public function profile(Request $request, EntityManagerInterface $manager): Response
     {
         /**
@@ -167,6 +169,7 @@ final class AccountController extends AbstractController
      * @return Response
      */
     #[Route("/account/password-update", name:"account_password")]
+    #[IsGranted("ROLE_USER")]
     public function updatePassword(Request $request, EntityManagerInterface $manager, UserPasswordHasherInterface $hasher): Response
     {
         $passwordUpdate = new PasswordUpdate();
@@ -210,6 +213,7 @@ final class AccountController extends AbstractController
      * @return Response|string
      */
     #[Route("/account/imgmodify", name: "account_modifimg")]
+    #[IsGranted("ROLE_USER")]
     public function imgModify(Request $request, EntityManagerInterface $manager): Response|string
     {
         $imgModify = new UserImgModify();
@@ -266,6 +270,7 @@ final class AccountController extends AbstractController
      * @return Response
      */
     #[Route("/account/delimg", name:"account_delimg")]
+    #[IsGranted("ROLE_USER")]
     public function removeImg(EntityManagerInterface $manager): Response
     {
         /**

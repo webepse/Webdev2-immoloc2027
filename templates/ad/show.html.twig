@@ -23,6 +23,20 @@
         <h1 class="display-5 fw-bold mb-3 text-shadow">{{ ad.title }}</h1>
         <p class="lead mb-4 col-lg-8 text-light text-opacity-90">{{ ad.introduction }}</p>
 
+        {# Actions d'admin #}
+        {% if (app.user and app.user == ad.author) or is_granted('ROLE_ADMIN') %}
+            <div class="d-flex flex-wrap gap-2 pt-2 border-top border-white border-opacity-25">
+                <a href="{{ path('ads_edit', {'slug': ad.slug}) }}" class="btn btn-warning btn-sm rounded-pill px-3 shadow-sm">
+                    Modifier l'annonce
+                </a>
+                <a href="{{ path('ads_delete', {'slug': ad.slug}) }}" 
+                   class="btn btn-danger btn-sm rounded-pill px-3 shadow-sm"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer définitivement cette annonce ?')">
+                    Supprimer
+                </a>
+            </div>
+        {% endif %}
+
        
     </div>
 </div>
