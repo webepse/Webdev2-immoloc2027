@@ -15,10 +15,14 @@ class BookingType extends ApplicationType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('startDate', DateType::class, $this->getConfiguration("Date d'arrivée", "La date à laquel vous comptez arriver",[]))
-            ->add('endDate', DateType::class, $this->getConfiguration("Date de départ du bien", "La date à laquel vous comptez partir du bien réservé",[]))
+            ->add('startDate', DateType::class, $this->getConfiguration("Date d'arrivée", "La date à laquel vous comptez arriver",[
+                "widget" => "single_text"
+            ]))
+            ->add('endDate', DateType::class, $this->getConfiguration("Date de départ du bien", "La date à laquel vous comptez partir du bien réservé",[
+                 "widget" => "single_text"
+            ]))
             ->add('comment', TextareaType::class, $this->getConfiguration(false, "Si vous avez un commentaire, n'hésitez pas à en faire part",[
-                "require" => false
+                "required" => false
             ]))
         ;
     }

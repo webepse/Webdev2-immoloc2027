@@ -24,7 +24,20 @@ final class BookingController extends AbstractController
         $form->handleRequest($request);
 
         if($form->isSubmitted() && $form->isValid()){
+            $user = $this->getUser();
 
+            $booking->setBooker($user)
+                    ->setAd($ad);
+
+            $this->addFlash(
+                "success",
+                "Merci pour votre réservation"
+            );
+
+            $manager->persist($booking);
+            $manager->flush();
+
+            return $this->redirectToRoute('ads_show',['slug' => $ad->getSlug()]);
         }
         
         return $this->render('booking/book.html.twig', [
