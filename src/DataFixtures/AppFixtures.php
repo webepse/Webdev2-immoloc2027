@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\Ad;
+use App\Entity\Booking;
 use App\Entity\Image;
 use App\Entity\User;
 use Cocur\Slugify\Slugify;
@@ -92,6 +93,27 @@ class AppFixtures extends Fixture
                 $manager->persist($image);
             }
 
+            // gestion des réservation 
+            for($b = 1; $b <= rand(0,10); $b++){
+                $booking = new Booking();
+                $createdAt = $faker->dateTimeBetween('-6 months','-4 months');
+                $startDate = $faker->dateTimeBetween('-3 months');
+                $duration = rand(3,10);
+                $endDate = (clone $startDate)->modify("+".$duration." days");
+                $amount = $ad->getPrice() * $duration;
+                $comment = $faker->paragraph();
+                $booker = $users[rand(0,count($users)-1)];
+
+                $booking->setBooker($booker)
+                        ->setStartDate($startDate)
+                        ->setEndDate($endDate)
+                        ->setCreatedAt($createdAt)
+                        ->setAmount($amount)
+                        ->setComment($comment);
+                $manager->persist($booking);
+            }
+
+        
         }
 
         $manager->flush();

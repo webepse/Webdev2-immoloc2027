@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver : {{ ad.title }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    
+    {# Lien de retour #}
+    <div class="mb-4">
+        <a href="{{ path('ads_show', {'slug': ad.slug}) }}" class="text-dark text-decoration-none small fw-semibold">
+            Retour à l'annonce
+        </a>
+    </div>
+
+    <div class="row g-5">
+        
+        {# Colonne gauche : Formulaire de réservation #}
+        <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                
+                <div class="pb-3 mb-4 border-bottom">
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-1 small fw-semibold mb-2">
+                        Réservation
+                    </span>
+                    <h1 class="h3 fw-bold text-dark mb-1">Finalisez votre séjour</h1>
+                    <p class="text-dark small mb-0">
+                        Vous réservez le logement proposé par <strong>{{ ad.author.fullName }}</strong>.
+                    </p>
+                </div>
+
+                {{ form_start(myForm, {'attr': {'novalidate': 'novalidate'}}) }}
+                    
+                    {# Dates de séjour #}
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6">
+                            {{ form_row(myForm.startDate, {'label_attr': {'class': 'form-label fw-semibold text-dark small'}}) }}
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            {{ form_row(myForm.endDate, {'label_attr': {'class': 'form-label fw-semibold text-dark small'}}) }}
+                        </div>
+                    </div>
+
+                    {# Encadré de calcul automatique du montant #}
+                    <div class="bg-light border rounded-3 p-3 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-dark small fw-semibold">Prix de la nuitée</span>
+                            <span class="text-dark small fw-bold">{{ ad.price }} €</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-dark small fw-semibold">Durée estimée</span>
+                            <span class="text-dark small" id="duration">0 nuit</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                            <span class="h6 fw-bold text-dark mb-0">Montant total estimé</span>
+                            <span class="h5 fw-bold text-primary mb-0"><span id="amount">...</span> €</span>
+                        </div>
+                    </div>
+
+                    {# Commentaire facultatif #}
+                    <div class="mb-4">
+                        {{ form_row(myForm.comment, {
+                            'label_attr': {'class': 'form-label fw-semibold text-dark small'},
+                            'attr': {'rows': 4, 'placeholder': 'Précisez une heure d\'arrivée ou toute demande particulière...'}
+                        }) }}
+                    </div>
+
+                    {# Bouton de confirmation #}
+                    <div class="pt-3 border-top">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill w-100 fw-semibold shadow-sm py-3">
+                            Confirmer la réservation
+                        </button>
+                        <p class="text-dark text-center small mt-2 mb-0">
+                            Aucun prélèvement n'est effectué avant confirmation de l'hôte.
+                        </p>
+                    </div>
+
+                {{ form_end(myForm) }}
+
+            </div>
+        </div>
+
+        {# Colonne droite : Récapitulatif du logement #}
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-sticky" style="top: 2rem;">
+                
+                <img src="{{ ad.coverImage }}" 
+                     alt="{{ ad.title }}" 
+                     class="card-img-top object-fit-cover" 
+                     style="height: 220px;">
+
+                <div class="card-body p-4">
+                    <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small fw-semibold mb-2">
+                        {{ ad.rooms }} {{ ad.rooms > 1 ? 'chambres' : 'chambre' }}
+                    </span>
+                    
+                    <h5 class="fw-bold text-dark mb-2">{{ ad.title }}</h5>
+                    <p class="text-dark small mb-3">{{ ad.introduction }}</p>
+
+                    <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                        {% if ad.author.picture %}
+                            <img src="/uploads/{{ ad.author.picture }}" 
+                                 alt="{{ ad.author.fullName }}" 
+                                 class="rounded-circle object-fit-cover border" 
+                                 width="48" 
+                                 height="48">
+                        {% else %}
+                            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center fw-bold text-dark" style="width: 48px; height: 48px;">
+                                {{ ad.author.firstName ? ad.author.firstName|first|upper : 'H' }}
+                            </div>
+                        {% endif %}
+                        <div>
+                            <span class="d-block small text-dark fw-bold">{{ ad.author.fullName }}</span>
+                            <span class="small text-dark">Hôte du bien</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
