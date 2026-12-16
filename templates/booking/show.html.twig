@@ -1,0 +1,184 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Réservation n°{{ booking.id }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    {# Bannière de succès après réservation #}
+    {% if app.request.query.get('withAlert') %}
+        <div class="alert alert-success border-0 shadow-sm rounded-4 p-4 mb-4" role="alert">
+            <h4 class="alert-heading fw-bold text-dark mb-2">Réservation confirmée</h4>
+            <p class="text-dark small mb-0">
+                Votre réservation auprès de 
+                <strong>
+                    <a href="{{ path('user_show', {'slug': booking.ad.author.slug}) }}" class="text-dark text-decoration-underline">
+                        {{ booking.ad.author.fullName }}
+                    </a>
+                </strong> 
+                pour le logement 
+                <strong>
+                    <a href="{{ path('ads_show', {'slug': booking.ad.slug}) }}" class="text-dark text-decoration-underline">
+                        {{ booking.ad.title }}
+                    </a>
+                </strong> 
+                a bien été prise en compte.
+            </p>
+        </div>
+    {% endif %}
+
+    {# En-tête de page #}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+        <div>
+            <span class="badge bg-light text-dark border rounded-pill px-3 py-1 small fw-semibold mb-2">
+                Récapitulatif officiel
+            </span>
+            <h1 class="h3 fw-bold text-dark mb-0">
+                Réservation n°{{ booking.id }}
+            </h1>
+        </div>
+        <a href="{{ path('homepage') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 small fw-semibold">
+            Retour à l'accueil
+        </a>
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+        {# Colonne gauche : Détails du séjour & Fiche Hôte #}
+        <div class="col-12 col-lg-7">
+            
+            {# Carte Détails du séjour #}
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <h2 class="h5 fw-bold text-dark pb-2 mb-3 border-bottom">Détails du séjour</h2>
+                
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+                        <span class="text-dark small fw-semibold">Numéro de réservation</span>
+                        <span class="text-dark small fw-bold">#{{ booking.id }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+                        <span class="text-dark small fw-semibold">Date d'arrivée</span>
+                        <span class="text-dark small fw-bold">{{ booking.startDate | date('d/m/Y') }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+                        <span class="text-dark small fw-semibold">Date de départ</span>
+                        <span class="text-dark small fw-bold">{{ booking.endDate | date('d/m/Y') }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+                        <span class="text-dark small fw-semibold">Durée totale</span>
+                        <span class="text-dark small fw-bold">
+                            {{ booking.duration }} {{ booking.duration > 1 ? 'nuits' : 'nuit' }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-2 bg-light rounded-3 px-3">
+                        <span class="h6 fw-bold text-dark mb-0">Montant total réglé</span>
+                        <span class="h5 fw-bold text-primary mb-0">{{ booking.amount }} €</span>
+                    </div>
+
+                    {% if booking.comment %}
+                        <div class="pt-2">
+                            <span class="d-block text-dark small fw-semibold mb-1">Votre commentaire :</span>
+                            <div class="bg-light border rounded-3 p-3 text-dark small lh-base">
+                                {{ booking.comment | raw | nl2br }}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Carte Profil de l'hôte #}
+            {% set author = booking.ad.author %}
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h2 class="h5 fw-bold text-dark pb-2 mb-3 border-bottom">Votre hôte</h2>
+                
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <a href="{{ path('user_show', {'slug': author.slug}) }}">
+                        {% if author.picture %}
+                            <img src="/uploads/{{ author.picture }}" 
+                                 alt="Avatar de {{ author.fullName }}" 
+                                 class="rounded-circle object-fit-cover shadow-sm border border-2 border-white" 
+                                 width="70" 
+                                 height="70">
+                        {% else %}
+                            <img src="https://i.pinimg.com/564x/9a/00/5b/9a005b834414f121dcd940f5216a6546.jpg" 
+                                 alt="Avatar de {{ author.fullName }}" 
+                                 class="rounded-circle object-fit-cover shadow-sm border border-2 border-white" 
+                                 width="70" 
+                                 height="70">
+                        {% endif %}
+                    </a>
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">
+                            <a href="{{ path('user_show', {'slug': author.slug}) }}" class="text-dark text-decoration-none">
+                                {{ author.fullName }}
+                            </a>
+                        </h3>
+                        <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small fw-semibold">
+                            {{ author.ads | length }} {{ author.ads | length > 1 ? 'annonces' : 'annonce' }}
+                        </span>
+                    </div>
+                </div>
+
+                {% if author.description %}
+                    <div class="text-dark small lh-base mb-3 border-top pt-3">
+                        {{ author.description | raw | nl2br }}
+                    </div>
+                {% endif %}
+
+                <div class="pt-2">
+                    <a href="{{ path('user_show', {'slug': author.slug}) }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">
+                        Voir le profil complet de {{ author.firstName }}
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        {# Colonne droite : Carte Hébergement réservé #}
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-sticky" style="top: 2rem;">
+                
+                {# Image de l'hébergement #}
+                <div class="position-relative">
+                    <a href="{{ path('ads_show', {'slug': booking.ad.slug}) }}">
+                        <img src="{{ booking.ad.coverImage }}" 
+                             alt="Image de {{ booking.ad.title }}" 
+                             class="card-img-top object-fit-cover" 
+                             style="height: 240px;">
+                    </a>
+                    <div class="position-absolute bottom-0 start-0 m-3 px-3 py-1 bg-dark bg-opacity-75 text-white rounded-pill">
+                        <span class="fw-bold">{{ booking.ad.price }} €</span> <small class="text-white">/ nuit</small>
+                    </div>
+                </div>
+
+                {# Corps de la carte hébergement #}
+                <div class="card-body p-4">
+                    <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small fw-semibold mb-2">
+                        {{ booking.ad.rooms }} {{ booking.ad.rooms > 1 ? 'chambres' : 'chambre' }}
+                    </span>
+
+                    <h2 class="h5 fw-bold text-dark mb-2">
+                        <a href="{{ path('ads_show', {'slug': booking.ad.slug}) }}" class="text-dark text-decoration-none">
+                            {{ booking.ad.title }}
+                        </a>
+                    </h2>
+
+                    <div class="text-dark small lh-base mb-4" style="display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ booking.ad.content | raw | nl2br }}
+                    </div>
+
+                    <a href="{{ path('ads_show', {'slug': booking.ad.slug}) }}" class="btn btn-primary rounded-pill w-100 fw-semibold py-2 shadow-sm">
+                        Consulter la fiche du logement
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

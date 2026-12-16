@@ -23,26 +23,49 @@ final class BookingController extends AbstractController
         $form = $this->createForm(BookingType::class, $booking);
         $form->handleRequest($request);
 
-        if($form->isSubmitted() && $form->isValid()){
+        if($form->isSubmitted() && $form->isValid())
+        {
+            // traitement -> ajouter le user et l'annonce
             $user = $this->getUser();
-
             $booking->setBooker($user)
-                    ->setAd($ad);
+                ->setAd($ad);
+            if(!$booking->isBookableDates())
+            {
+                $this->addFlash(
+                    'warning',
+                    'Les dates que vous avez choisie ne peuvent être réservées: elles sont déjà prises!'
+                );
+            }else{
+        
+                $manager->persist($booking);
+                $manager->flush();
 
-            $this->addFlash(
-                "success",
-                "Merci pour votre réservation"
-            );
-
-            $manager->persist($booking);
-            $manager->flush();
-
-            return $this->redirectToRoute('ads_show',['slug' => $ad->getSlug()]);
+                return $this->redirectToRoute('booking_show',[
+                    'id'=>$booking->getId(),
+                    'withAlert' => true
+                ]);
+            }
         }
         
         return $this->render('booking/book.html.twig', [
             'myForm' => $form->createView(),
             'ad' => $ad
+        ]);
+    }
+
+
+     /**
+     * Permet d'afficher la page d'une réservation
+     *
+     * @param Booking $booking
+     * @return Response
+    */
+    #[Route("/booking/{id}", name:"booking_show")]
+    #[IsGranted("ROLE_USER")]
+    public function show(Booking $booking): Response
+    {
+        return $this->render("booking/show.html.twig",[
+            'booking' => $booking
         ]);
     }
 }
