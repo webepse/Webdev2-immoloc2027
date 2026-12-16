@@ -105,6 +105,7 @@ class AppFixtures extends Fixture
                 $booker = $users[rand(0,count($users)-1)];
 
                 $booking->setBooker($booker)
+                        ->setAd($ad)
                         ->setStartDate($startDate)
                         ->setEndDate($endDate)
                         ->setCreatedAt($createdAt)
