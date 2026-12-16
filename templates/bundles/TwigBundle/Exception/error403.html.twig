@@ -1,0 +1,59 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+<div class="container py-5 my-auto">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+
+                {# Badge de statut HTTP 403 #}
+                <div class="mb-3">
+                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 fw-bold small">
+                        Erreur 403 · Droits insuffisants
+                    </span>
+                </div>
+
+                {# Titre principal #}
+                <h1 class="h3 fw-bold text-dark mb-2">Accès non autorisé</h1>
+                <p class="text-dark small mb-4">
+                    Vous n'avez pas les autorisations nécessaires pour consulter cette ressource ou effectuer cette action.
+                </p>
+
+                {# Détail technique de l'exception si disponible #}
+                {% if exception is defined and exception.message %}
+                    <div class="alert alert-light border rounded-3 py-3 px-3 text-start small mb-4" role="alert">
+                        <strong class="d-block text-dark mb-1">Motif du refus :</strong>
+                        <code class="text-dark">{{ exception.message }}</code>
+                    </div>
+                {% endif %}
+
+                {# Suggestions contextuelles selon l'état de connexion #}
+                {% if not app.user %}
+                    <div class="bg-light border rounded-3 p-3 mb-4 text-start">
+                        <p class="small text-dark fw-semibold mb-1">Vous n'êtes pas connecté ?</p>
+                        <p class="small text-dark mb-2">Cette page est peut-être réservée aux membres authentifiés ou aux propriétaires du logement.</p>
+                        <a href="{{ path('account_login') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+                            Se connecter
+                        </a>
+                    </div>
+                {% endif %}
+
+                {# Actions de sortie #}
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 pt-2 border-top">
+                    <a href="{{ path('homepage') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                        Retour à l'accueil
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                        Page précédente
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

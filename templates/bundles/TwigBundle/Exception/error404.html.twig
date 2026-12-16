@@ -1,0 +1,55 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Page non trouvée{% endblock %}
+
+{% block body %}
+<div class="container py-5 my-auto">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+
+                {# Badge HTTP 404 #}
+                <div class="mb-3">
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-1 fw-bold small">
+                        Erreur 404
+                    </span>
+                </div>
+
+                {# Grand indicateur visuel #}
+                <div class="display-1 fw-bold text-primary mb-2">
+                    404
+                </div>
+
+                {# Titre et explication #}
+                <h1 class="h3 fw-bold text-dark mb-2">Page introuvable</h1>
+                <p class="text-dark small mb-4">
+                    Le logement ou la page que vous recherchez n'existe pas, a été déplacé ou n'est plus disponible en location.
+                </p>
+
+                {# Encadré d'orientation #}
+                <div class="bg-light border rounded-3 p-3 mb-4 text-start">
+                    <p class="small text-dark fw-semibold mb-1">Que pouvez-vous faire ?</p>
+                    <ul class="small text-dark mb-0 ps-3">
+                        <li>Vérifier l'orthographe du lien dans la barre d'adresse</li>
+                        <li>Consulter notre catalogue d'hébergements disponibles</li>
+                        <li>Repartir de la page d'accueil</li>
+                    </ul>
+                </div>
+
+                {# Actions de redirection #}
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 pt-2 border-top">
+                    <a href="{{ path('homepage') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                        Retour à l'accueil
+                    </a>
+                    <a href="{{ path('ads_index') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                        Voir les annonces
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

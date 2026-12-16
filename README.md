@@ -95,3 +95,20 @@ Serveur JS
 # installer rate-limiter:
 
 ```composer require symfony/rate-limiter```
+
+# error page
+
+dans __templates/bundles/TwigBundle/Exception__
+
+pour les voir en mode dev : 
+
+```http://127.0.0.1:8000/_error/{statusCode}```
+
+exemples: 
+
+```http://127.0.0.1:8000/_error/403```
+
+```http://127.0.0.1:8000/_error/404```
+
+```http://127.0.0.1:8000/_error/405```
+

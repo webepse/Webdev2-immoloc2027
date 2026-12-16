@@ -1,0 +1,48 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Erreur{% endblock %}
+
+{% block body %}
+<div class="container py-5 my-auto">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+
+                {# Badge de statut #}
+                <div class="mb-3">
+                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-3 py-1 fw-bold small">
+                        Erreur {{ status_code|default('inattendue') }}
+                    </span>
+                </div>
+
+                {# Titre principal #}
+                <h1 class="h3 fw-bold text-dark mb-2">Une erreur est survenue</h1>
+                <p class="text-dark small mb-4">
+                    L'opération demandée n'a pas pu aboutir ou la page recherchée est indisponible.
+                </p>
+
+                {# Détail technique de l'exception #}
+                {% if exception is defined and exception.message %}
+                    <div class="alert alert-danger rounded-3 py-3 px-3 text-start small mb-4" role="alert">
+                        <strong class="d-block mb-1">Détails :</strong>
+                        <code>{{ exception.message }}</code>
+                    </div>
+                {% endif %}
+
+                {# Actions de redirection #}
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 pt-2 border-top">
+                    <a href="{{ path('homepage') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                        Retour à l'accueil
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                        Page précédente
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
